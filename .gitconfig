@@ -1,0 +1,43 @@
+[includeIf "gitdir:~/repositories/work/**"]
+    path = ~/repositories/work/.gitconfig
+[includeIf "gitdir:~/repositories/fun/**"]
+    path = ~/repositories/fun/.gitconfig
+
+[column]
+    ui = auto
+[branch]
+    sort = -committerdate
+
+[pull]
+    rebase = true
+
+[credential]
+    helper = store
+
+[tag]
+    sort = version:refname
+
+[init]
+    defaultBranch = main
+
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+    renames = true
+
+[push]
+    default = simple
+    autoSetupRemote = true
+    followTags = true
+
+[fetch]
+    prune = true
+    pruneTags = true
+    all = true
+
+[help]
+    autocorrect = prompt
+[user]
+	email = julien@faixo.dev
+	name = Julien Faixo

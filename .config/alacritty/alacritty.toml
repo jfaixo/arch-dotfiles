@@ -1,0 +1,6 @@
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "regular" }
+
+[colors]
+primary.foreground = "#FFFFFF"
+primary.background = "#1F1F1F"

@@ -1,0 +1,162 @@
+@import url('colors.css');
+
+* {
+    font-size: 15px;
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+window#waybar {
+    all: unset;
+}
+
+.modules-left {
+    padding: 7px;
+    border-radius: 10px;
+    background: alpha(@background, 1.0);
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, .6);
+}
+
+.modules-center {
+    padding: 7px;
+    border-radius: 10px;
+    background: alpha(@background, 1.0);
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, .6);
+}
+
+.modules-right {
+    padding: 7px;
+    border-radius: 10px;
+    background: alpha(@background, 1.0);
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, .6);
+}
+
+tooltip {
+    background: @background;
+    color: @text;
+    border-radius: 10px;
+    border: 0px;
+}
+
+#clock:hover,
+#custom-pacman:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#cpu:hover,
+#memory:hover {
+    transition: all .1s ease;
+    color: @primary;
+}
+
+#clock {
+    padding: 0px 5px;
+    color: @text;
+}
+
+#custom-pacman {
+    padding: 0px 5px;
+    transition: all .3s ease;
+    color: @text;
+
+}
+
+#workspaces {
+    padding: 0px 5px;
+}
+
+#workspaces button {
+    all: unset;
+    padding: 0px 5px;
+    color: alpha(@primary, .4);
+    transition: all .3s ease;
+}
+
+#workspaces button:hover {
+    color: rgba(0, 0, 0, 0);
+    border: none;
+    text-shadow: 0px 0px 1.5px rgba(0, 0, 0, .5);
+    transition: all .3s ease;
+}
+
+#workspaces button.active {
+    color: @primary;
+    border: none;
+    text-shadow: 0px 0px 2px rgba(0, 0, 0, .5);
+}
+
+#workspaces button.empty {
+    color: rgba(0, 0, 0, 0);
+    border: none;
+    text-shadow: 0px 0px 1.5px rgba(0, 0, 0, .2);
+}
+
+#workspaces button.empty:hover {
+    color: rgba(0, 0, 0, 0);
+    border: none;
+    text-shadow: 0px 0px 1.5px rgba(0, 0, 0, .5);
+    transition: all .3s ease;
+}
+
+#workspaces button.empty.active {
+    color: @primary;
+    border: none;
+    text-shadow: 0px 0px 2px rgba(0, 0, 0, .5);
+}
+
+#bluetooth {
+    padding: 0px 5px;
+    transition: all .3s ease;
+    color: @text;
+
+}
+
+#cpu,
+#memory,
+#temperature {
+    padding: 0px 5px;
+    transition: all .3s ease;
+    color: @text;
+    transition: all .3s ease;
+}
+
+#tray {
+    padding: 0px 5px;
+    transition: all .3s ease;
+
+}
+
+#tray menu * {
+    padding: 0px 5px;
+    transition: all .3s ease;
+}
+
+#tray menu separator {
+    padding: 0px 5px;
+    transition: all .3s ease;
+}
+
+#pulseaudio-slider slider {
+    min-height: 0px;
+    min-width: 0px;
+    opacity: 0;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+#pulseaudio-slider trough {
+    min-height: 10px;
+    min-width: 100px;
+    border-radius: 5px;
+    background-color: black;
+}
+
+#pulseaudio-slider highlight {
+    min-width: 10px;
+    border-radius: 5px;
+    background-color: white;
+}
+
+#pulseaudio-slider highlight:hover {
+    background-color: @primary;
+}

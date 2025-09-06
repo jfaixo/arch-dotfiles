@@ -1,0 +1,148 @@
+{
+    "layer": "top",
+    "position": "top",
+    "output": "DP-2",
+    "reload_style_on_change": true,
+    "modules-left": [
+        "clock",
+        "custom/pacman",
+        "tray"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "pulseaudio/slider",
+        "cpu",
+        "memory",
+        "bluetooth",
+        "network"
+    ],
+    "margin": "10 10 10 10",
+    "spacing": 8,
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "urgent": "",
+            "active": "", // focused workspace on current monitor 
+            "visible": "", // focused workspace on other monitors
+            "default": "",
+            "empty": "" // persistent (created by this plugin)
+        },
+        "all-outputs": true, // recommended
+        "persistent-workspaces": {
+            "1": ["DP-1"],
+            "2": ["DP-1"],
+            "3": ["DP-1"],
+            "4": ["DP-1"],
+            "5": ["DP-1"],
+        },
+        "ignore-workspaces": [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+        ],
+    },
+    "clock": {
+        "format": "<span font='20px'>󰥔 </span>{:%H:%M:%S} ",
+        "interval": 1,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "format": {
+                "today": "<span color='#7385ff'><b>{}</b></span>",
+                "weeks": "<span color='#99ffdd'><b>{:%V}</b></span>"
+            },
+            "weeks-pos": "left",
+        },
+        "actions": {
+            "on-click-right": "shift_down",
+            "on-click": "shift_up"
+        }
+    },
+    "network": {
+        "format-wifi": " ",
+        "format-ethernet": "<span font='20px'>󰱓 </span>",
+        "interval": 5,
+        "format-disconnected": " ",
+        "tooltip-format-disconnected": "Error",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
+        "tooltip-format-ethernet": "<span font='20px'>󰲊</span> {ifname} : {ipaddr} <span font='20px'>󰇚</span> {bandwidthDownBits} <span font='20px'>󰕒</span> {bandwidthUpBits}",
+        "on-click": "alacritty nmtui"
+    },
+    "bluetooth": {
+        "format-on": "<span font='20px'>󰂯</span>",
+        "format-off": "BT-off",
+        "format-disabled": "󰂲",
+        "format-connected-battery": "<span font='20px'>󰂯</span> {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\n{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\n{device_address}\n{device_battery_percentage}%",
+        "on-click": "alacritty -e bluetoothctl",
+    },
+    "custom/pacman": {
+        "format": "<span font='20px'>󰅢 </span> {text}",
+        "interval": 30,
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/checkupdates.sh",
+        "exec-if": "exit 0",
+        "on-click": "alacritty -e paru -Syu",
+        "signal": 8,
+        "tooltip": true,
+    },
+    "cpu": {
+        "interval": 1,
+        "format": "<span font='20px'></span> {usage:>2}% {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7}{icon8}{icon9}{icon10}{icon11}{icon12}{icon13}{icon14}{icon15}{icon16}{icon17}{icon18}{icon19}{icon20}{icon21}{icon22}{icon23}{icon24}{icon25}{icon26}{icon27}{icon28}{icon29}{icon30}{icon31} ",
+        "format-icons": [
+            "▁",
+            "▂",
+            "▃",
+            "▄",
+            "▅",
+            "▆",
+            "▇",
+            "█"
+        ],
+        "on-click": "alacritty -e btm",
+        "tooltip": true
+    },
+    "memory": {
+        "interval": 1,
+        "format": "<span font='20px'> </span> {used:0.1f}G/{total:0.1f}G",
+        "on-click": "alacritty -e btm",
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 10
+    },
+    "pulseaudio": {
+        "format": "<span font='20px'>{icon}</span> {volume}%",
+        "format-bluetooth": "<span font='20px'>{icon}</span> {volume}%",
+        "format-muted": " ",
+        "format-icons": {
+            "alsa_output.pci-0000_00_1f.3.analog-stereo": " ",
+            "alsa_output.pci-0000_00_1f.3.analog-stereo-muted": " ",
+            "headphones": " ",
+            "headset": " ",
+            "phone": " ",
+            "phone-muted": " ",
+            "portable": " ",
+            "car": " ",
+            "default": [
+                " ",
+                " "
+            ]
+        },
+        "scroll-step": 1,
+        "on-click": "pwvucontrol"
+    },
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal",
+        "expand": true
+    },
+}
