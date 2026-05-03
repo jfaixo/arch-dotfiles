@@ -6,6 +6,7 @@
     "modules-left": [
         "clock",
         "custom/pacman",
+        "custom/git-status",
         "tray"
     ],
     "modules-center": [
@@ -91,6 +92,15 @@
         "exec-if": "exit 0",
         "on-click": "alacritty -e paru -Syu",
         "signal": 8,
+        "tooltip": true,
+    },
+    "custom/git-status": {
+        "format": "<span font='20px'>󰊢 </span> {text}",
+        "interval": 60,
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/git-status.py",
+        "exec-if": "exit 0",
+        "on-click": "alacritty --working-directory \"$HOME/$(python3 -c \"import sys, json; print(json.loads(sys.stdin.read())['alt'])\" <<< '$($HOME/.config/waybar/scripts/git-status.py)')\"",
         "tooltip": true,
     },
     "cpu": {

@@ -39,6 +39,7 @@ tooltip {
 
 #clock:hover,
 #custom-pacman:hover,
+#custom-git-status:hover,
 #pulseaudio:hover,
 #bluetooth:hover,
 #network:hover,
@@ -58,6 +59,16 @@ tooltip {
     transition: all .3s ease;
     color: @text;
 
+}
+
+#custom-git-status {
+    padding: 0px 5px;
+    transition: all .3s ease;
+    color: @text;
+}
+
+#custom-git-status.unsaved {
+    color: #ffaa00; /* Orange for unsaved */
 }
 
 #workspaces {

@@ -38,6 +38,8 @@
 
 [help]
     autocorrect = prompt
+[core]
+	autocrlf = input
 [user]
 	email = julien@faixo.dev
 	name = Julien Faixo
