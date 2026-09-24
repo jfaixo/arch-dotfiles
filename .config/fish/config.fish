@@ -6,3 +6,7 @@ if status is-interactive
 end
 
 fish_add_path /home/julien/.local/bin
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/julien/.local/bin" $PATH
